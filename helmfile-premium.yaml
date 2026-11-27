@@ -28,11 +28,13 @@ releases:
   - name: spatial-api
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.8.0
+    version: ^0.9.0
     values:
       - verify:
           dataset: "row"
           premium: false
+        app:
+          allow_aiparser: {{ env "LOQATE_ALLOW_AIPARSER" | default "false" }}
         storage:
           type: {{ env "LOQATE_STORAGE_TYPE" | default "local" | quote }}
           path: {{ env "LOQATE_NFS_SHARE" | default "/run/desktop/mnt/host/c/loqate/data/standard" | quote }}
@@ -54,15 +56,16 @@ releases:
   - name: spatial-api-premium
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.8.0
+    version: ^0.9.0
     values:
       - verify:
           dataset: "row"
           premium: true
-        # Per-deployment loqate.ini settings (needs spatial-api image 0.1.1260013 or later).
-        # app:
-        #   ini:
-        #     referencePageCacheSize: 4
+        app:
+          allow_aiparser: {{ env "LOQATE_ALLOW_AIPARSER" | default "false" }}
+          # Per-deployment loqate.ini settings (needs spatial-api image 0.1.1260013 or later).
+          # ini:
+          #   referencePageCacheSize: 4
         storage:
           type: {{ env "PREMIUM_LOQATE_STORAGE_TYPE" | default "local" | quote }}
           path: {{ env "PREMIUM_LOQATE_NFS_SHARE" | default "/run/desktop/mnt/host/c/loqate/data/premium" | quote }}
@@ -87,11 +90,13 @@ releases:
   - name: querycoordinator
     namespace: loqate
     chart: "loqate/querycoordinator"
-    version: ^0.7.0
+    version: ^0.8.0
     values:
       - image:
           tag: {{ env "LOQATE_QUERY_COORDINATOR_VERSION" | default "latest" | quote }}
           repository: gbgroup/loqate-verify-query-coordinator
+        app:
+          allow_aiparser: {{ env "LOQATE_ALLOW_AIPARSER" | default "false" }}
         createSecret: false
         imagePullSecrets:
           - name: "lqtshared"

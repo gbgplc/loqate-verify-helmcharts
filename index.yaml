@@ -63,9 +63,9 @@ entries:
   installmanager:
   - apiVersion: v2
     appVersion: 0.1.22799
-    created: "2026-10-13T06:32:32.947040971Z"
+    created: "2026-11-27T12:21:03.770213239Z"
     description: Download and setup loqate data using installmanager job
-    digest: 2f3b0acfd1a486ecaef88bc9c9e0d37d077b1360bfdd6ca236b27516b2f8ff47
+    digest: 1610509b8cbdae869af229beb4f4ea167bd9def329b4ebd282f84db83378670f
     home: https://www.loqate.com/en-gb/
     icon: https://www.loqate.com/content/images/loqate_logo_dark.svg
     keywords:
@@ -227,9 +227,9 @@ entries:
   memberlist:
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-10-13T06:32:32.947276902Z"
+    created: "2026-11-27T12:21:03.770397235Z"
     description: A Helm chart for Kubernetes
-    digest: a2d7257795fa4e879721d5b5fdd0a314ba27f2fa1e4b5a4965a409ec7a8ccc57
+    digest: 1221e856c13bab716f73c275e00b8e19a0b8a38e13a9bb972cd0efe3ab30f629
     name: memberlist
     type: application
     urls:
@@ -246,6 +246,16 @@ entries:
     - https://charts.loqate.com/memberlist-0.1.0.tgz
     version: 0.1.0
   querycoordinator:
+  - apiVersion: v2
+    appVersion: 0.1.97544
+    created: "2026-11-27T12:21:03.771030034Z"
+    description: A Helm chart for Loqate Verify's QueryCoordinator
+    digest: 34509a40fb066ff3d9ceed6fc964ff96335333432ef4b117f8aba4113422d6f6
+    name: querycoordinator
+    type: application
+    urls:
+    - https://charts.loqate.com/querycoordinator-0.8.0.tgz
+    version: 0.8.0
   - apiVersion: v2
     appVersion: 0.1.97544
     created: "2026-10-13T06:32:32.948048128Z"
@@ -359,15 +369,25 @@ entries:
   secret:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-10-13T06:32:32.948281154Z"
+    created: "2026-11-27T12:21:03.771188982Z"
     description: A Helm chart for Kubernetes
-    digest: 3fe6eb25aa6c48518402e4bd3bebda765f08e6dbf09827b1b9d409e6da689f4b
+    digest: 2741b04e0b6a59438a675c748134a7d5013a5289da60ef028e043b7d2f85105c
     name: secret
     type: application
     urls:
     - https://charts.loqate.com/secret-0.1.0.tgz
     version: 0.1.0
   spatial-api:
+  - apiVersion: v2
+    appVersion: 0.1.1260013
+    created: "2026-11-27T12:21:03.772122703Z"
+    description: A Helm chart for Kubernetes
+    digest: 32dadceb42b9cacb849f7213c027a683afbcc052e9eb844ae57ce0c473dbd4f6
+    name: spatial-api
+    type: application
+    urls:
+    - https://charts.loqate.com/spatial-api-0.10.0.tgz
+    version: 0.10.0
   - apiVersion: v2
     appVersion: 0.1.1260013
     created: "2026-10-13T06:32:32.949246038Z"
@@ -549,4 +569,4 @@ entries:
     urls:
     - https://charts.loqate.com/tfserve-0.2.2.tgz
     version: 0.2.2
-generated: "2026-10-13T06:32:32.944037136Z"
+generated: "2026-11-27T12:21:03.769687681Z"

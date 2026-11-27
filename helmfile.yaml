@@ -28,11 +28,13 @@ releases:
   - name: spatial-api
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.8.0
+    version: ^0.10.0
     values:
       - verify:
           dataset: "row"
           premium: false
+        app:
+          allow_aiparser: {{ env "LOQATE_ALLOW_AIPARSER" | default "false" }}
         storage:
           type: {{ env "LOQATE_STORAGE_TYPE" | default "local" | quote }}
           path: {{ env "LOQATE_NFS_SHARE" | default "/run/desktop/mnt/host/c/loqate/data/standard" | quote }}
@@ -54,11 +56,13 @@ releases:
   - name: querycoordinator
     namespace: loqate
     chart: "loqate/querycoordinator"
-    version: ^0.7.0
+    version: ^0.8.0
     values:
       - image:
           tag: {{ env "LOQATE_QUERY_COORDINATOR_VERSION" | default "latest" | quote }}
           repository: gbgroup/loqate-verify-query-coordinator
+        app:
+          allow_aiparser: {{ env "LOQATE_ALLOW_AIPARSER" | default "false" }}
         createSecret: false
         imagePullSecrets:
           - name: "lqtshared"
@@ -71,41 +75,3 @@ releases:
   #       periodSeconds: 120
     needs:
       - lqtshared
-
-  # - name: tfserve
-  #   namespace: loqate
-  #   chart: "loqate/tfserve"
-  #   version: ^0.2.3
-  #   values:
-  #     - storage:
-  #         type: {{ env "LOQATE_AIPARSER_STORAGE_TYPE" | default "local" | quote }}
-  #         path: {{ env "LOQATE_AIPARSER_STORAGE_PATH" | default "/run/desktop/mnt/host/c/loqate/models_structured" | quote }}
-  #         server: {{ env "LOQATE_AIPARSER_STORAGE_SERVER" | default "" | quote }}
-  #         claimOverride: {{ env "LOQATE_AIPARSER_CLAIM_OVERRIDE" | default "" | quote }}
-  #       image:
-  #         tag: {{ env "LOQATE_TFSERVE_VERSION" | default "latest" | quote }}
-  #         repository: gbgroup/loqate-verify-tfserve
-  #       createSecret: false
-  #       imagePullSecrets:
-  #         - name: "lqtshared"
-  #   needs:
-  #     - lqtshared
-
-  # - name: ai-parse
-  #   namespace: loqate
-  #   chart: "loqate/ai-parse"
-  #   version: ^0.2.5
-  #   values:
-  #     - storage:
-  #         type: {{ env "LOQATE_AIPARSER_STORAGE_TYPE" | default "local" | quote }}
-  #         path: {{ env "LOQATE_AIPARSER_STORAGE_PATH" | default "/run/desktop/mnt/host/c/loqate/models_structured" | quote }}
-  #         server: {{ env "LOQATE_AIPARSER_STORAGE_SERVER" | default "" | quote }}
-  #         claimOverride: {{ env "LOQATE_AIPARSER_CLAIM_OVERRIDE" | default "" | quote }}
-  #       image:
-  #         tag: {{ env "LOQATE_AIPARSER_VERSION" | default "latest" | quote }}
-  #         repository: gbgroup/loqate-verify-ai-parse-service
-  #       createSecret: false
-  #       imagePullSecrets:
-  #         - name: "lqtshared"
-  #   needs:
-  #     - lqtshared

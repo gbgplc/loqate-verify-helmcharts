@@ -75,28 +75,3 @@ releases:
   #   waitForJobs: true
   #   needs:
   #     - lqtshared
-
-  # Uncomment to install ai parser components
-  # - name: installaidata
-  #   namespace: loqate
-  #   chart: "loqate/installaidata"
-  #   version: ^0.0.5
-  #   values:
-  #     - storage:
-  #         type: {{ env "LOQATE_AIPARSER_STORAGE_TYPE" | default "local" | quote }}
-  #         path: {{ env "LOQATE_AIPARSER_STORAGE_PATH" | default "/run/desktop/mnt/host/c/loqate/models_structured" | quote }}
-  #         server: {{ env "LOQATE_AIPARSER_STORAGE_SERVER" | default "" | quote }}
-  #         claimOverride: {{ env "LOQATE_AIPARSER_CLAIM_OVERRIDE" | default "" | quote }}
-  #       image:
-  #         tag: {{ env "LOQATE_AI_DATA_VERSION" | default "0.1.37868" | quote }}
-  #         repository: gbgroup/loqate-verify-install-ai-data
-  #         pullPolicy: IfNotPresent
-  #       createSecret: false
-  #       imagePullSecrets:
-  #         - name: "lqtshared"
-  #       podSecurityContext:
-  #         runAsUser: {{ env "POD_USER" | default 1000 }}
-  #         fsGroup: {{ env "POD_GROUP" | default 1000 }}
-  #   waitForJobs: true
-  #   needs:
-  #     - lqtshared
