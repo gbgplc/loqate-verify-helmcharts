@@ -2120,7 +2120,7 @@ Secret Chart Version: 0.1.0
 
 Secret App Version: 1.16.0
 
-SpatialAPI Chart Version: 0.10.0
+SpatialAPI Chart Version: 0.11.0
 
 SpatialAPI App Version: 0.1.1260013
 
