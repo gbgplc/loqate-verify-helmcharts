@@ -28,7 +28,7 @@ releases:
   - name: spatial-api
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.11.0
+    version: ^0.12.0
     values:
       - verify:
           dataset: "row"
