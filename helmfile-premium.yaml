@@ -28,7 +28,7 @@ releases:
   - name: spatial-api
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.12.0
+    version: ^0.13.0
     values:
       - verify:
           dataset: "row"
@@ -56,7 +56,7 @@ releases:
   - name: spatial-api-premium
     namespace: loqate
     chart: "loqate/spatial-api"
-    version: ^0.12.0
+    version: ^0.13.0
     values:
       - verify:
           dataset: "row"
@@ -90,7 +90,7 @@ releases:
   - name: querycoordinator
     namespace: loqate
     chart: "loqate/querycoordinator"
-    version: ^0.8.0
+    version: ^0.9.0
     values:
       - image:
           tag: {{ env "LOQATE_QUERY_COORDINATOR_VERSION" | default "latest" | quote }}
