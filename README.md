@@ -731,7 +731,7 @@ The `premiumCountries` option can be used to control access to the specific data
 #### Further Configuration
 
 - [**INI file settings:**](ini-file-settings.md) set options in `loqate.ini`, for the data installation or for an individual Spatial-API deployment
-- [**Metrics:**](metrics.md) the metrics that Verify exposes
+- [**Observability:**](observability.md) the metrics Verify exposes, sending traces to OpenTelemetry or Jaeger, and the log format
 - [**AI parsing:**](ai-parsing.md) enable the AI address parser, and which countries it supports
 
 ### Helmfile
@@ -2120,7 +2120,7 @@ Secret Chart Version: 0.1.0
 
 Secret App Version: 1.16.0
 
-SpatialAPI Chart Version: 0.14.0
+SpatialAPI Chart Version: 0.14.1
 
 SpatialAPI App Version: 0.1.1260013
 
@@ -2128,7 +2128,7 @@ Memberlist Chart Version: 0.2.0
 
 Memberlist App Version: 0.1.0
 
-QueryCoordinator Chart Version: 0.10.0
+QueryCoordinator Chart Version: 0.10.1
 
 QueryCoordinator App Version: 0.1.97544
 

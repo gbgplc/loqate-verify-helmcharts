@@ -77,7 +77,7 @@ By default the worker count is the number of CPUs available to the pod. For exam
 
 This applies to the Spatial API only. The Query Coordinator's worker count does not need to change.
 
-The Spatial API autoscaling uses the percentage of workers in use (`ngv_sa_workers_used`, see [metrics.md](metrics.md)), so changing the worker count also changes when scaling is triggered.
+The Spatial API autoscaling uses the percentage of workers in use (`ngv_sa_workers_used`, see [Observability](observability.md#spatialapi-metrics)), so changing the worker count also changes when scaling is triggered.
 
 ## Making a request
 
